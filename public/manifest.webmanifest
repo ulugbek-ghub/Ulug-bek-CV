@@ -1,0 +1,21 @@
+{
+  "name": "Ulug'bek Safarboyev — Portfolio",
+  "short_name": "Ulug'bek CV",
+  "description": "Personal portfolio and CV of Ulug'bek Safarboyev, a full stack developer from Urgench, Uzbekistan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

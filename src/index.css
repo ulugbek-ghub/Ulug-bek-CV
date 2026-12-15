@@ -1,114 +1,130 @@
 @import "tailwindcss";
 
-::selection {
-  color: var(--bg);
-  background: var(--text);
-}
+@layer base {
+  :root {
+    --bg: #0b0b0b;
+    --surface: #141414;
+    --border: rgba(255, 255, 255, 0.07);
 
-:root {
-  --bg: #0b0b0b;
-  --surface: #141414;
-  --border: rgba(255, 255, 255, 0.07);
+    --text: #e7e7e2;
+    --text-secondary: #9d9d98;
+    --text-dim: #8a8a85;
 
-  --text: #e7e7e2;
-  --text-secondary: #9d9d98;
-  --text-dim: #7a7a75;
+    --font-heading: 'Inter', Georgia, serif;
+    --font-body: 'Inter', Helvetica, Arial, sans-serif;
 
-  --font-heading: 'Inter', Georgia, serif;
-  --font-body: 'Inter', Helvetica, Arial, sans-serif;
+    --glass-bg: rgba(20, 20, 20, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow:
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
+      0 20px 40px rgba(0, 0, 0, 0.4);
 
-  --glass-bg: rgba(20, 20, 20, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
-    0 20px 40px rgba(0, 0, 0, 0.4);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --blend-mode: difference;
+    color-scheme: dark;
+  }
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-}
+  [data-theme="light"] {
+    --bg: #f0eeea;
+    --surface: #ffffff;
+    --border: rgba(0, 0, 0, 0.08);
 
-[data-theme="light"] {
-  --bg: #f0eeea;
-  --surface: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.9);
 
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --glass-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.08),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-dim: #5b6579;
 
-  --blend-mode: normal;
+    color-scheme: light;
+  }
 
-  --text: #0f172a;
-  --text-secondary: #475569;
-  --text-dim: #64748b;
-}
+  html {
+    background-color: var(--bg);
+    scrollbar-gutter: stable;
+  }
 
-body {
-  margin: 0;
-  background-color: var(--bg);
-  color: var(--text);
+  * {
+    box-sizing: border-box;
+  }
 
-  font-family: 'Inter', Helvetica, Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.005em;
-  font-optical-sizing: auto;
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    font-optical-sizing: auto;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  overflow-x: hidden;
-  width: 100%;
+  ::selection {
+    color: var(--bg);
+    background: var(--text);
+  }
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  :focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 4px;
+  }
 
-:focus-visible {
-  outline: 1px solid var(--text);
-  outline-offset: 4px;
-}
+  main:focus {
+    outline: none;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: 'Inter', Georgia, serif;
-  font-weight: 800;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: none;
+  }
 
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  h1 {
+    font-size: clamp(5rem, 12vw, 11rem);
+  }
 
-  text-transform: none;
-}
+  h2 {
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
 
-h1 {
-  font-size: clamp(5rem, 12vw, 11rem);
-}
+  h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
 
-h2 {
-  font-size: clamp(3rem, 7vw, 6rem);
-}
+  p,
+  span,
+  a,
+  button,
+  li,
+  input,
+  textarea {
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
 
-h3 {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-
-p,
-span,
-a,
-button,
-li,
-input,
-textarea {
-  font-family: 'Inter', Helvetica, Arial, sans-serif;
-  font-weight: 400;
+  button {
+    font: inherit;
+  }
 }
 
 @keyframes cursorBlink {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
 
@@ -122,9 +138,86 @@ textarea {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes metalSheen {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+
+  100% {
+    background-position: 0 0, 100% 50%;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1s step-end infinite;
+}
+
+/*
+ * The paint area is padded on all sides so glyph overhangs (descenders,
+ * tall ascenders, and italic-like edges) are not clipped by background-clip: text
+ * when the heading uses a tight line-height.
+ */
+.metal-text {
+  position: absolute;
+  inset: -0.24em -0.06em;
+  padding: 0.24em 0.06em;
+  color: transparent;
+  background-image:
+    radial-gradient(
+      circle at var(--metal-x, 50%) var(--metal-y, 50%),
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.22) 24%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    linear-gradient(
+      105deg,
+      #6b7280 0%,
+      #f8fafc 20%,
+      #9ca3af 38%,
+      #ffffff 52%,
+      #6b7280 72%,
+      #d1d5db 100%
+    );
+  background-size: 100% 100%, 220% 100%;
+  background-position: 0 0, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metalSheen 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+[data-theme="light"] .metal-text {
+  background-image:
+    radial-gradient(
+      circle at var(--metal-x, 50%) var(--metal-y, 50%),
+      rgba(15, 23, 42, 0.32) 0%,
+      rgba(15, 23, 42, 0) 46%
+    ),
+    linear-gradient(
+      105deg,
+      #334155 0%,
+      #0f172a 22%,
+      #64748b 42%,
+      #111827 58%,
+      #334155 80%,
+      #0f172a 100%
+    );
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .metal-text {
+    color: var(--text);
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
   }
 }
 
@@ -179,21 +272,23 @@ textarea {
     animation: none;
   }
 
+  .metal-text {
+    animation: none;
+    background-position: 0 0, 50% 50%;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
   .card-lift:hover,
   .card-lift:active {
     transform: none;
-  }
-
-  .glass-card:hover {
-    transform: translateZ(0);
   }
 
   .go-back::after {
@@ -270,36 +365,58 @@ textarea {
   .btn-press {
     transition: transform 160ms var(--ease-out);
   }
+
   .btn-press:active {
     transform: scale(0.97);
   }
 }
 
-.glass-card {
+/* ---------- Portrait card ---------- */
+.portrait-card {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Soft ambient glow behind the frame; fades in on hover. */
+.portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--text) 22%, transparent),
+    transparent 76%
+  );
+  filter: blur(26px);
+  opacity: 0.35;
+  transform: scale(0.9);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  pointer-events: none;
+}
+
+.portrait-frame {
   position: relative;
   overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
   box-shadow: var(--glass-shadow);
-  backface-visibility: hidden;
-  will-change: transform;
-  transform: translateZ(0);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .glass-card:hover {
-    transform: translateZ(0) translateY(-4px) scale(1.01);
-  }
-}
-
-.glass-card::before {
+/* Static top glass reflection. */
+.portrait-frame::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   border-radius: inherit;
   background: linear-gradient(
     145deg,
@@ -310,41 +427,120 @@ textarea {
   pointer-events: none;
 }
 
-[data-theme="light"] .glass-card::before {
+[data-theme="light"] .portrait-frame::before {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 45%,
-    rgba(255, 255, 255, 0.01) 100%
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.02) 100%
   );
 }
 
-.glass-blend {
-  mix-blend-mode: var(--blend-mode);
+.portrait-image {
+  display: block;
+  transform: scale(1);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@supports not (backdrop-filter: blur(1px)) {
-  .glass-card {
+.portrait-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 28%, transparent);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+  pointer-events: none;
+}
+
+.portrait-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: linear-gradient(
+    108deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(255, 255, 255, 0.06) 55%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes portraitSheen {
+  0% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-card:hover .portrait-frame {
+    transform: translate3d(0, -5px, 0);
+  }
+
+  .portrait-card:hover .portrait-image {
+    transform: scale(1.055);
+  }
+
+  .portrait-card:hover::before {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+
+  .portrait-card:hover .portrait-rim {
+    opacity: 1;
+  }
+
+  .portrait-card:hover .portrait-sheen {
+    animation: portraitSheen 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .portrait-frame {
     background: var(--surface);
   }
-  .glass-blend {
-    mix-blend-mode: normal;
-  }
-  .glass-card::before {
+
+  .portrait-frame::before {
     display: none;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass-card {
+  .portrait-frame {
     background: var(--surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .glass-blend {
-    mix-blend-mode: normal;
-  }
-  .glass-card::before {
+
+  .portrait-frame::before {
     display: none;
+  }
+}
+
+/* Keep the portrait hover feedback non-moving when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  .portrait-card:hover .portrait-frame,
+  .portrait-card:hover .portrait-image,
+  .portrait-card:hover::before {
+    transform: none;
+  }
+
+  .portrait-card:hover .portrait-sheen {
+    animation: none !important;
+    opacity: 0;
   }
 }

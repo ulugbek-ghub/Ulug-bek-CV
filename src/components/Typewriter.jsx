@@ -1,51 +1,57 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from 'react'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
-function renderLines(t) {
-  return t.split("\n").map((line, i) => (
-    <span key={i}>{i > 0 && <br />}{line}</span>
-  ));
+function renderLines(text) {
+  const lines = text.split('\n')
+  return lines.flatMap((line, index) =>
+    index === 0 ? [line] : [<br key={index} />, line]
+  )
 }
 
-function TypewriterInner({ text, delay, onProgress }) {
-  const [chars, setChars] = useState(0);
-  const onProgressRef = useRef(onProgress);
+function TypewriterInner({ text, delay, metal }) {
+  const reduced = usePrefersReducedMotion()
+  const [chars, setChars] = useState(0)
 
   useEffect(() => {
-    onProgressRef.current = onProgress;
-  });
+    if (reduced) return undefined
 
-  useEffect(() => {
-    let i = 0;
-    onProgressRef.current?.(text.slice(0, i));
+    let index = 0
     const interval = setInterval(() => {
-      i++;
-      setChars(i);
-      onProgressRef.current?.(text.slice(0, i));
-      if (i >= text.length) clearInterval(interval);
-    }, delay);
-    return () => clearInterval(interval);
-  }, [text, delay]);
+      index += 1
+      setChars(index)
+      if (index >= text.length) clearInterval(interval)
+    }, delay)
 
-  const isComplete = chars >= text.length;
+    return () => clearInterval(interval)
+  }, [text, delay, reduced])
+
+  const isComplete = reduced || chars >= text.length
+  const visibleText = reduced ? text : text.slice(0, chars)
 
   return (
-    <span className="relative inline-block">
+    <span className="relative inline-block max-w-full">
+      <span className="sr-only">{text}</span>
+
       <span className="invisible" aria-hidden="true">
         {renderLines(text)}
-        <span className="inline-block w-[2px] h-[0.85em] ml-1" />
+        {!reduced && <span className="ml-1 inline-block h-[0.85em] w-[2px]" />}
       </span>
-      <span className="absolute inset-0">
-        {renderLines(text.slice(0, chars))}
-        {isComplete && (
-          <span className="inline-block w-[2px] h-[0.85em] bg-[var(--text)] ml-1 align-middle animate-cursorBlink" />
+
+      <span
+        className={metal ? 'metal-text' : 'absolute inset-0'}
+        aria-hidden="true"
+      >
+        {renderLines(visibleText)}
+        {!reduced && isComplete && (
+          <span className="animate-cursor-blink ml-1 inline-block h-[0.85em] w-[2px] bg-[var(--text)] align-middle" />
         )}
       </span>
     </span>
-  );
+  )
 }
 
-function Typewriter({ text, delay = 60, onProgress }) {
-  return <TypewriterInner key={text} text={text} delay={delay} onProgress={onProgress} />;
+function Typewriter({ text, delay = 60, metal = false }) {
+  return <TypewriterInner key={text} text={text} delay={delay} metal={metal} />
 }
 
-export default Typewriter;
+export default Typewriter

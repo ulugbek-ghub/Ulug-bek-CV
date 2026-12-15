@@ -1,102 +1,116 @@
-import Typewriter from "../../components/Typewriter";
-import ScrollReveal from "../../components/ScrollReveal";
-import movieApp from "../../assets/movie-app.png";
-import todoList from "../../assets/todo-list.png";
-import usdUzs from "../../assets/usd-uzs.png";
-import colorPallete from "../../assets/color-pallete.png";
+import Typewriter from '../../components/Typewriter'
+import ScrollReveal from '../../components/ScrollReveal'
+import movieApp from '../../assets/movie-app.jpg'
+import todoList from '../../assets/todo-list.png'
+import usdUzs from '../../assets/usd-uzs.png'
+import colorPalette from '../../assets/color-pallete.png'
 
 const projects = [
   {
-    title: "NepuTV",
-    desc: "Android TV WebView wrapper for nepu.to with full D-pad navigation, hardware-accelerated 4K playback, and automatic TV keyboard support.",
-    url: "https://github.com/ulugbek-ghub/NepuTV",
+    title: 'NepuTV',
+    desc: 'Android TV WebView wrapper for nepu.to with full D-pad navigation, hardware-accelerated 4K playback, and automatic TV keyboard support.',
+    url: 'https://github.com/ulugbek-ghub/NepuTV',
     img: movieApp,
+    width: 1101,
+    height: 619,
   },
   {
-    title: "To-Do-List-React",
-    desc: "A clean and functional to-do list app built with React — add, complete, and manage your daily tasks.",
-    url: "https://github.com/ulugbek-ghub/To-Do-List-React",
+    title: 'To-Do-List-React',
+    desc: 'A clean and functional to-do list app built with React — add, complete, and manage your daily tasks.',
+    url: 'https://github.com/ulugbek-ghub/To-Do-List-React',
     img: todoList,
+    width: 968,
+    height: 760,
   },
   {
-    title: "USD-to-UZS-React",
-    desc: "Simple USD to Uzbek Som currency converter.",
-    url: "https://github.com/ulugbek-ghub/USD-to-UZS-React",
-    websiteUrl: "https://usd-to-uzs-react.vercel.app",
+    title: 'USD-to-UZS-React',
+    desc: "Simple USD to Uzbek so'm currency converter.",
+    url: 'https://github.com/ulugbek-ghub/USD-to-UZS-React',
+    websiteUrl: 'https://usd-to-uzs-react.vercel.app',
     img: usdUzs,
+    width: 598,
+    height: 404,
   },
   {
-    title: "Color-Pallete-React",
-    desc: "Interactive color palette generator — pick, preview, and explore color combinations.",
-    url: "https://github.com/ulugbek-ghub/Color-Pallete-React",
-    img: colorPallete,
+    title: 'Color Palette React',
+    desc: 'Interactive color palette generator — pick, preview, and explore color combinations.',
+    url: 'https://github.com/ulugbek-ghub/Color-Pallete-React',
+    img: colorPalette,
+    width: 752,
+    height: 788,
   },
-];
+]
 
 function Projects() {
   return (
-    <section className="px-6 sm:px-8 md:px-16 pt-[100px] pb-[100px] md:pb-[160px] max-w-[1200px] mx-auto">
+    <section className="mx-auto max-w-[1200px] px-6 pb-[100px] pt-[100px] sm:px-8 md:px-16 md:pb-[160px]">
       <ScrollReveal>
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)] mb-6 font-[family-name:var(--font-body)]">Projects</p>
+        <p className="mb-6 font-[family-name:var(--font-body)] text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)]">
+          Projects
+        </p>
       </ScrollReveal>
       <ScrollReveal stagger={1}>
-        <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-[family-name:var(--font-heading)] text-[var(--text)] leading-[0.92] tracking-[-0.04em] mb-12">
+        <h1 className="mb-12 font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-[var(--text)]">
           <Typewriter text="Selected work" delay={55} />
-        </h2>
+        </h1>
       </ScrollReveal>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[var(--border)]">
-        {projects.map((p, i) => (
-          <ScrollReveal key={p.title} stagger={Math.min(i + 1, 4)}>
-            <div
-              className="group relative bg-[var(--surface)] p-6 sm:p-8 card-lift card-shadow"
-            >
+      <div className="grid grid-cols-1 gap-px bg-[var(--border)] md:auto-rows-fr md:grid-cols-2">
+        {projects.map((project, index) => (
+          <ScrollReveal key={project.title} stagger={Math.min(index + 1, 4)}>
+            <article className="card-shadow card-lift group relative flex h-full flex-col bg-[var(--surface)] p-6 sm:p-8">
               <a
-                href={p.websiteUrl || p.url}
+                href={project.websiteUrl || project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block no-underline"
+                aria-label={`${project.title} — opens in a new tab`}
+                className="mb-6 block no-underline"
               >
-                <div className="aspect-[16/10] overflow-hidden mb-6 bg-[var(--bg)]">
+                <div className="aspect-[16/10] overflow-hidden bg-[var(--bg)]">
                   <img
-                    src={p.img}
-                    alt={p.title}
+                    src={project.img}
+                    alt={`${project.title} preview`}
+                    width={project.width}
+                    height={project.height}
                     loading="lazy"
-                    className="w-full h-full object-cover opacity-70 transition-[transform,opacity] duration-[450ms] ease-[var(--ease-out)] group-hover:opacity-100 group-hover:scale-[1.03]"
+                    decoding="async"
+                    className="h-full w-full object-cover opacity-70 transition-[transform,opacity] duration-[450ms] ease-[var(--ease-out)] group-hover:scale-[1.03] group-hover:opacity-100"
                   />
                 </div>
               </a>
-              <h3 className="text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--text)] mb-3 font-[family-name:var(--font-body)]">
-                {p.title}
+              <h3 className="mb-3 font-[family-name:var(--font-body)] text-[13px] font-medium uppercase tracking-[0.15em] text-[var(--text)]">
+                {project.title}
               </h3>
-              <p className="text-[13px] leading-[1.6] text-[var(--text-secondary)] font-[family-name:var(--font-body)] mb-4">
-                {p.desc}
+              <p className="mb-5 font-[family-name:var(--font-body)] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
+                {project.desc}
               </p>
-              <div className="flex gap-3">
-                {p.websiteUrl && (
+              <div className="mt-auto flex gap-3">
+                {project.websiteUrl && (
                   <a
-                    href={p.websiteUrl}
+                    href={project.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 text-[12px] font-medium uppercase tracking-[0.1em] bg-[var(--text)] text-[var(--bg)] rounded transition-[transform,opacity] duration-[200ms] ease-[var(--ease-out)] hover:opacity-80 no-underline btn-press"
+                    aria-label={`${project.title} live website — opens in a new tab`}
+                    className="btn-press inline-flex items-center rounded bg-[var(--text)] px-4 py-2 font-[family-name:var(--font-body)] text-[12px] font-medium uppercase tracking-[0.1em] text-[var(--bg)] no-underline transition-[transform,opacity] duration-[200ms] ease-[var(--ease-out)] hover:opacity-80"
                   >
                     Website
                   </a>
                 )}
                 <a
-                  href={p.url}
+                  href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-4 py-2 text-[12px] font-medium uppercase tracking-[0.1em] border border-[var(--border)] text-[var(--text)] rounded transition-[transform,background-color,color,border-color] duration-[200ms] ease-[var(--ease-out)] hover:bg-[var(--text)] hover:text-[var(--bg)] no-underline btn-press"
+                  aria-label={`${project.title} source code — opens in a new tab`}
+                  className="btn-press inline-flex items-center rounded border border-[var(--border)] px-4 py-2 font-[family-name:var(--font-body)] text-[12px] font-medium uppercase tracking-[0.1em] text-[var(--text)] no-underline transition-[transform,background-color,color,border-color] duration-[200ms] ease-[var(--ease-out)] hover:bg-[var(--text)] hover:text-[var(--bg)]"
                 >
                   Repo
                 </a>
               </div>
-            </div>
+            </article>
           </ScrollReveal>
         ))}
       </div>
     </section>
-  );
+  )
 }
 
-export default Projects;
+export default Projects

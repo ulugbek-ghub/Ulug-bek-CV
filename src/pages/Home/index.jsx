@@ -1,42 +1,56 @@
-import { Link } from "react-router-dom";
-import ScrollReveal from "../../components/ScrollReveal";
-import BrushedMetalText from "../../components/BrushedMetalText";
-import pfp from "../../assets/ulugbek-pfp.jpg";
+import { Link } from 'react-router-dom'
+import ScrollReveal from '../../components/ScrollReveal'
+import BrushedMetalText from '../../components/BrushedMetalText'
+import pfp from '../../assets/ulugbek-pfp.jpg'
+import { site } from '../../data/site'
 
 function Home() {
   return (
-    <section className="min-h-dvh flex flex-col justify-center px-6 sm:px-8 md:px-16 pt-[100px] pb-16 max-w-[1200px] mx-auto relative">
-      <div className="w-full flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-10 md:gap-8">
-        <div className="flex-1 min-w-0">
+    <section className="relative mx-auto flex min-h-dvh max-w-[1200px] flex-col justify-center px-6 pb-16 pt-[100px] sm:px-8 md:px-16">
+      <div className="flex w-full flex-col-reverse gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
+        <div className="min-w-0 flex-1">
           <ScrollReveal>
-            <p className="text-[12px] uppercase tracking-[0.2em] text-[var(--text-dim)] mb-8 font-[family-name:var(--font-body)]">
-              Full Stack Developer
+            <p className="mb-8 font-[family-name:var(--font-body)] text-[12px] uppercase tracking-[0.2em] text-[var(--text-dim)]">
+              {site.role}
             </p>
           </ScrollReveal>
 
           <ScrollReveal stagger={1}>
             <BrushedMetalText
-              text="Safarboyev Ulug'bek"
+              text={site.name}
               delay={60}
-              className="mb-10 text-[clamp(2.5rem,8vw,7.5rem)] font-[family-name:var(--font-heading)] font-bold text-[var(--text)] leading-[0.88] tracking-[-0.045em]"
+              className="mb-10 text-[clamp(2.5rem,9vw,7.5rem)] leading-[0.88] tracking-[-0.045em]"
             />
           </ScrollReveal>
 
           <ScrollReveal stagger={2}>
-            <p className="text-[14px] leading-[1.7] text-[var(--text-secondary)] max-w-[400px] mb-12 font-[family-name:var(--font-body)]">
-              15 years old — full stack developer with 3 years of experience building responsive, user-focused applications.
+            <p className="mb-12 max-w-[400px] font-[family-name:var(--font-body)] text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+              Full stack developer from Urgench, Uzbekistan, building responsive,
+              user-focused web applications with clean architecture.
             </p>
           </ScrollReveal>
 
           <ScrollReveal stagger={3}>
-            <div className="flex items-center gap-5 mb-12">
-              <a href="https://github.com/ulugbek-ghub" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] transition-[transform,color] duration-[200ms] ease-[var(--ease-out)] hover:text-[var(--text)] hover:scale-110 btn-press" aria-label="GitHub">
-                <svg className="w-5 h-5" aria-hidden="true">
+            <div className="mb-12 flex items-center gap-5">
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press text-[var(--text-secondary)] transition-[transform,color] duration-[200ms] ease-[var(--ease-out)] hover:scale-110 hover:text-[var(--text)]"
+                aria-label="GitHub"
+              >
+                <svg className="h-5 w-5" aria-hidden="true">
                   <use href="/icons.svg#github-icon" />
                 </svg>
               </a>
-              <a href="https://www.instagram.com/ulugbekk.s/" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] transition-[transform,color] duration-[200ms] ease-[var(--ease-out)] hover:text-[var(--text)] hover:scale-110 btn-press" aria-label="Instagram">
-                <svg className="w-5 h-5" aria-hidden="true">
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press text-[var(--text-secondary)] transition-[transform,color] duration-[200ms] ease-[var(--ease-out)] hover:scale-110 hover:text-[var(--text)]"
+                aria-label="Instagram"
+              >
+                <svg className="h-5 w-5" aria-hidden="true">
                   <use href="/icons.svg#instagram-icon" />
                 </svg>
               </a>
@@ -44,16 +58,16 @@ function Home() {
           </ScrollReveal>
 
           <ScrollReveal stagger={4}>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col gap-4 sm:flex-row">
               <Link
                 to="/contact"
-                className="h-[54px] px-10 border border-[var(--text)] text-[var(--text)] no-underline text-[12px] font-medium uppercase tracking-[0.2em] transition-[transform,background-color,color,border-color] duration-[220ms] ease-[var(--ease-out)] bg-transparent cursor-pointer inline-flex items-center justify-center hover:bg-[var(--text)] hover:text-[var(--bg)] hover:scale-[1.02] active:scale-[0.98] will-change-transform font-[family-name:var(--font-body)]"
+                className="inline-flex h-[54px] cursor-pointer items-center justify-center border border-[var(--text)] bg-transparent px-10 font-[family-name:var(--font-body)] text-[12px] font-medium uppercase tracking-[0.2em] text-[var(--text)] no-underline transition-[transform,background-color,color,border-color] duration-[220ms] ease-[var(--ease-out)] will-change-transform hover:scale-[1.02] hover:bg-[var(--text)] hover:text-[var(--bg)] active:scale-[0.98]"
               >
                 Contact
               </Link>
               <Link
                 to="/projects"
-                className="h-[54px] px-10 border border-[var(--border)] text-[var(--text-secondary)] no-underline text-[12px] font-medium uppercase tracking-[0.2em] transition-[transform,background-color,color,border-color] duration-[220ms] ease-[var(--ease-out)] bg-transparent cursor-pointer inline-flex items-center justify-center hover:border-[var(--text)] hover:bg-[var(--text)] hover:text-[var(--bg)] hover:scale-[1.02] active:scale-[0.98] will-change-transform font-[family-name:var(--font-body)]"
+                className="inline-flex h-[54px] cursor-pointer items-center justify-center border border-[var(--border)] bg-transparent px-10 font-[family-name:var(--font-body)] text-[12px] font-medium uppercase tracking-[0.2em] text-[var(--text-secondary)] no-underline transition-[transform,background-color,color,border-color] duration-[220ms] ease-[var(--ease-out)] will-change-transform hover:scale-[1.02] hover:border-[var(--text)] hover:bg-[var(--text)] hover:text-[var(--bg)] active:scale-[0.98]"
               >
                 Projects
               </Link>
@@ -61,25 +75,32 @@ function Home() {
           </ScrollReveal>
         </div>
 
-        <div className="glass-blend relative flex-shrink-0 self-center md:self-start md:mt-10 md:-ml-24 lg:-ml-32">
+        <div className="relative flex-shrink-0 self-center">
           <ScrollReveal stagger={2}>
-            <div className="relative glass-card w-[200px] h-[200px] sm:w-[260px] sm:h-[260px] md:w-[320px] md:h-[320px] p-3 overflow-hidden">
-              <img
-                src={pfp}
-                alt="Ulug'bek Safarboyev"
-                className="w-full h-full object-cover rounded-[16px] transition-transform duration-[300ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.03]"
-              />
+            <div className="portrait-card relative h-[200px] w-[200px] sm:h-[260px] sm:w-[260px] md:h-[320px] md:w-[320px]">
+              <div className="portrait-frame h-full w-full">
+                <img
+                  src={pfp}
+                  alt="Ulug'bek Safarboyev"
+                  width="640"
+                  height="640"
+                  fetchPriority="high"
+                  className="portrait-image h-full w-full rounded-[11px] object-cover"
+                />
+                <span aria-hidden="true" className="portrait-rim" />
+                <span aria-hidden="true" className="portrait-sheen" />
+              </div>
             </div>
           </ScrollReveal>
         </div>
       </div>
 
-      <div className="absolute bottom-12 right-6 sm:right-8 md:right-16 text-[11px] text-[var(--text-dim)] uppercase tracking-[0.15em] font-[family-name:var(--font-body)] text-right leading-loose hidden sm:block">
+      <div className="absolute bottom-12 right-6 hidden text-right font-[family-name:var(--font-body)] text-[11px] uppercase leading-loose tracking-[0.15em] text-[var(--text-dim)] sm:block sm:right-8 md:right-16">
         <span className="block">Based in</span>
-        <span className="block text-[var(--text-secondary)]">Urgench, Uzbekistan</span>
+        <span className="block text-[var(--text-secondary)]">{site.location}</span>
       </div>
     </section>
-  );
+  )
 }
 
 export default Home

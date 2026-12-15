@@ -1,132 +1,90 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import Typewriter from "./Typewriter";
+import { useEffect, useRef } from 'react'
+import Typewriter from './Typewriter'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
-const NAME = "Safarboyev Ulug'bek";
+const DEFAULT_NAME = "Safarboyev Ulug'bek"
 
-const LazyBrushedMetalCanvas = lazy(() => import("./BrushedMetalCanvas"));
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+function BrushedMetalText({ text = DEFAULT_NAME, delay = 60, className = '' }) {
+  const headingRef = useRef(null)
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e) => setReduced(e.matches);
-    if (mq.addEventListener) mq.addEventListener("change", onChange);
-    else mq.addListener(onChange);
-    return () => {
-      if (mq.removeEventListener) mq.removeEventListener("change", onChange);
-      else mq.removeListener(onChange);
-    };
-  }, []);
+    const element = headingRef.current
+    if (!element || reduced) return undefined
 
-  return reduced;
-}
+    // Listen across the whole hero section so the highlight responds even
+    // when the pointer is near, but not directly over, the heading.
+    const surface = element.closest('section') ?? element
 
-function useTheme() {
-  const [theme, setTheme] = useState(
-    () => document.documentElement.getAttribute("data-theme") || "dark"
-  );
+    const target = { x: 50, y: 50 }
+    const current = { x: 50, y: 50 }
+    let frame = 0
 
-  useEffect(() => {
-    const el = document.documentElement;
-    const observer = new MutationObserver(() =>
-      setTheme(el.getAttribute("data-theme") || "dark")
-    );
-    observer.observe(el, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => observer.disconnect();
-  }, []);
+    const renderFrame = () => {
+      frame = 0
 
-  return theme;
-}
+      const dx = target.x - current.x
+      const dy = target.y - current.y
 
-function BrushedMetalText({ text = NAME, delay = 60, className = "" }) {
-  const headingRef = useRef(null);
-  const [partial, setPartial] = useState("");
-  const [metrics, setMetrics] = useState(null);
-  const [gpuOk, setGpuOk] = useState(null);
-  const [metalReady, setMetalReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const reduced = useReducedMotion();
-  const theme = useTheme();
-
-  useEffect(() => {
-    let mounted = true;
-    import("shaders/react")
-      .then((mod) => mod.isWebGPUSupported && mod.isWebGPUSupported())
-      .then((ok) => {
-        if (mounted) setGpuOk(ok);
-      })
-      .catch(() => {
-        if (mounted) setGpuOk(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = headingRef.current;
-    if (!el) return;
-
-    const update = () => {
-      const rect = el.getBoundingClientRect();
-      const fs = parseFloat(getComputedStyle(el).fontSize) || 0;
-      if (rect.width > 0 && rect.height > 0 && fs > 0) {
-        setMetrics({ w: rect.width, h: rect.height, fs });
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
+        current.x = target.x
+        current.y = target.y
+      } else {
+        current.x += dx * 0.16
+        current.y += dy * 0.16
       }
-    };
 
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+      element.style.setProperty('--metal-x', `${current.x.toFixed(2)}%`)
+      element.style.setProperty('--metal-y', `${current.y.toFixed(2)}%`)
 
-  // BrushedMetal's fontSize is normalised against the canvas height and caps
-  // at 0.5, so give the canvas at least 2.2x the font size and use that.
-  const canvasH = metrics
-    ? Math.ceil(Math.max(metrics.h, metrics.fs * 2.2))
-    : 0;
-  const fontSize = metrics && canvasH ? metrics.fs / canvasH : 0.45;
+      if (Math.abs(dx) >= 0.05 || Math.abs(dy) >= 0.05) {
+        frame = window.requestAnimationFrame(renderFrame)
+      }
+    }
 
-  const show = gpuOk === true && !failed && !reduced && metrics;
-  const palette =
-    theme === "light"
-      ? { lightColor: "#bcc1ca", darkColor: "#2c2f36" }
-      : { lightColor: "#e9ebef", darkColor: "#26282d" };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(renderFrame)
+    }
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType === 'touch') return
+
+      const rect = element.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
+
+      const x = ((event.clientX - rect.left) / rect.width) * 100
+      const y = ((event.clientY - rect.top) / rect.height) * 100
+
+      target.x = Math.min(100, Math.max(0, x))
+      target.y = Math.min(100, Math.max(0, y))
+      schedule()
+    }
+
+    const handlePointerLeave = () => {
+      target.x = 50
+      target.y = 50
+      schedule()
+    }
+
+    surface.addEventListener('pointermove', handlePointerMove)
+    surface.addEventListener('pointerleave', handlePointerLeave)
+    surface.addEventListener('pointercancel', handlePointerLeave)
+
+    return () => {
+      surface.removeEventListener('pointermove', handlePointerMove)
+      surface.removeEventListener('pointerleave', handlePointerLeave)
+      surface.removeEventListener('pointercancel', handlePointerLeave)
+      if (frame) window.cancelAnimationFrame(frame)
+      element.style.removeProperty('--metal-x')
+      element.style.removeProperty('--metal-y')
+    }
+  }, [reduced])
 
   return (
-    <h1 ref={headingRef} className={`relative ${className}`}>
-      <span
-        className="transition-opacity duration-300 ease-out"
-        style={{ opacity: metalReady ? 0 : 1 }}
-      >
-        <Typewriter text={text} delay={delay} onProgress={setPartial} />
-      </span>
-
-      {show && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0"
-          style={{ width: metrics.w, height: canvasH, zIndex: 2 }}
-        >
-          <Suspense fallback={null}>
-            <LazyBrushedMetalCanvas
-              partial={partial}
-              fontSize={fontSize}
-              palette={palette}
-              onReady={() => setMetalReady(true)}
-              onUnavailable={() => setFailed(true)}
-            />
-          </Suspense>
-        </div>
-      )}
+    <h1 ref={headingRef} className={`font-bold ${className}`}>
+      <Typewriter text={text} delay={delay} metal />
     </h1>
-  );
+  )
 }
 
-export default BrushedMetalText;
+export default BrushedMetalText

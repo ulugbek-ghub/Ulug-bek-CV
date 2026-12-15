@@ -3,24 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ulug'bek Safarboyev — 15-year-old full stack developer from Urgench, Uzbekistan. Building responsive, user-focused web applications." />
-    <meta property="og:title" content="Ulug'bek — CV" />
-    <meta property="og:description" content="Full stack developer from Uzbekistan. View my projects and get in touch." />
-    <meta property="og:type" content="website" />
+    <meta
+      name="description"
+      content="Portfolio of Ulug'bek Safarboyev, a full stack developer from Urgench, Uzbekistan, building responsive, user-focused web applications."
+    />
+    <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#0b0b0b" />
-    <link rel="icon" href="/ulugbek-pfp.jpg" />
-    <title>Ulug'bek — CV</title>
+    <link rel="canonical" href="https://ulugbek-cv.vercel.app/" />
+
+    <meta property="og:site_name" content="Ulug'bek Safarboyev" />
+    <meta property="og:title" content="Ulug'bek Safarboyev — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full stack developer from Uzbekistan. View my projects and get in touch."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ulugbek-cv.vercel.app/" />
+    <meta property="og:image" content="https://ulugbek-cv.vercel.app/apple-touch-icon.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ulug'bek Safarboyev — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full stack developer from Uzbekistan. View my projects and get in touch."
+    />
+    <meta name="twitter:image" content="https://ulugbek-cv.vercel.app/apple-touch-icon.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <title>Ulug'bek Safarboyev — Full Stack Developer</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
-      html { background: #0b0b0b; }
+      html {
+        background: #0b0b0b;
+      }
+
+      html[data-theme="light"] {
+        background: #f0eeea;
+      }
     </style>
     <script>
-      (function() {
-        var theme = localStorage.getItem('theme');
-        if (!theme) theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      (function () {
+        var prefersLight =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = prefersLight ? 'light' : 'dark';
+
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+        } catch (error) {
+          // Keep the system preference when storage is unavailable.
+        }
+
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
       })();
     </script>
   </head>
